@@ -1304,6 +1304,12 @@ textarea {
 .case-study-callout { margin-top: 28px; padding: 28px; border-left: 3px solid var(--accent-cyan); background: var(--card); }
 .case-study-callout span { display: block; margin-bottom: 10px; color: var(--accent-cyan-strong); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; }
 .case-study-callout strong { font-size: 22px; line-height: 1.35; }
+.case-study-prototype-link { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 28px; padding: 22px 24px; border: 1px solid color-mix(in srgb, var(--accent-cyan) 48%, var(--border)); border-radius: 14px; background: linear-gradient(110deg, color-mix(in srgb, var(--accent-cyan) 12%, var(--card)), var(--card)); color: var(--foreground); text-decoration: none; transition: border-color 180ms ease, transform 180ms ease; }
+.case-study-prototype-link:hover { transform: translateY(-2px); border-color: var(--accent-cyan); }
+.case-study-prototype-link span { display: grid; gap: 6px; }
+.case-study-prototype-link strong { font-size: 15px; }
+.case-study-prototype-link small { color: var(--muted-foreground); font-size: 12px; line-height: 1.5; }
+.case-study-prototype-link svg { width: 19px; height: 19px; flex: 0 0 auto; color: var(--accent-cyan-strong); }
 .case-study-tradeoffs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 28px; }
 .case-study-tradeoffs div { padding: 20px; border: 1px solid var(--border); border-radius: 12px; }
 .case-study-tradeoffs span { display: block; margin-bottom: 8px; color: var(--accent-cyan-strong); font-size: 12px; font-weight: 650; }
@@ -1314,7 +1320,7 @@ textarea {
 .case-study-exploration-collage { position: relative; min-height: 900px; margin: 26px -20px 14px; isolation: isolate; }
 .exploration-card { position: absolute; width: 52%; overflow: hidden; margin: 0; padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: 0 18px 48px rgb(0 0 0 / 28%); }
 .exploration-card img { display: block; width: 100%; height: auto; border-radius: 7px; }
-.exploration-card figcaption { position: absolute; right: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--border) 75%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--card) 92%, transparent); color: var(--foreground); font-size: 10px; font-weight: 650; box-shadow: 0 4px 14px rgb(0 0 0 / 18%); backdrop-filter: blur(10px); }
+.exploration-card figcaption { position: absolute; top: 12px; right: 12px; bottom: auto; max-width: calc(100% - 24px); padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--border) 75%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--card) 92%, transparent); color: var(--foreground); font-size: 10px; font-weight: 650; box-shadow: 0 4px 14px rgb(0 0 0 / 18%); backdrop-filter: blur(10px); }
 .exploration-card-1 { top: 0; left: 24%; z-index: 1; transform: rotate(-1.5deg); }
 .exploration-card-2 { top: 21%; left: 0; z-index: 2; transform: rotate(-2deg); }
 .exploration-card-3 { top: 21%; right: 0; z-index: 3; transform: rotate(2deg); }
@@ -1322,6 +1328,14 @@ textarea {
 .exploration-card-5 { top: 42%; right: 0; z-index: 5; transform: rotate(1.5deg); }
 .exploration-card-6 { top: 63%; left: 0; z-index: 6; transform: rotate(-1.5deg); }
 .exploration-card-7 { top: 63%; right: 0; z-index: 7; transform: rotate(1.5deg); }
+.case-study-legacy-collage { position: relative; min-height: 740px; margin: 26px -20px 14px; isolation: isolate; }
+.legacy-screen-card { z-index: 1; }
+.legacy-screen-card-1 { top: 0; left: 22%; transform: rotate(-1.5deg); }
+.legacy-screen-card-2 { top: 14%; left: 0; z-index: 2; transform: rotate(-2deg); }
+.legacy-screen-card-3 { top: 14%; right: 0; z-index: 3; transform: rotate(2deg); }
+.legacy-screen-card-4 { top: 40%; left: 0; z-index: 4; transform: rotate(-1.5deg); }
+.legacy-screen-card-5 { top: 40%; right: 0; z-index: 5; transform: rotate(1.5deg); }
+.legacy-screen-card-6 { top: 66%; left: 22%; z-index: 6; transform: rotate(-1deg); }
 .case-study-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
 .case-study-figure { min-width: 0; overflow: hidden; margin: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: 0 14px 36px rgb(0 0 0 / 12%); }
 .case-study-figure img { display: block; width: 100%; height: auto; }
@@ -1609,7 +1623,9 @@ textarea {
   .case-study-list, .case-study-principles, .case-study-tradeoffs, .case-study-metrics, .case-study-gallery { grid-template-columns: 1fr; }
   .case-study-exploration-collage { display: grid; min-height: 0; grid-template-columns: 1fr; gap: 13px; margin: 20px 0 12px; }
   .exploration-card, .exploration-card-1, .exploration-card-2, .exploration-card-3, .exploration-card-4, .exploration-card-5, .exploration-card-6, .exploration-card-7 { position: relative; inset: auto; width: 100%; transform: none; }
-  .exploration-card figcaption { right: 10px; bottom: 10px; }
+  .exploration-card figcaption { top: 10px; right: 10px; bottom: auto; }
+  .case-study-legacy-collage { display: grid; min-height: 0; grid-template-columns: 1fr; gap: 13px; margin: 20px 0 12px; }
+  .legacy-screen-card, .legacy-screen-card-1, .legacy-screen-card-2, .legacy-screen-card-3, .legacy-screen-card-4, .legacy-screen-card-5, .legacy-screen-card-6 { position: relative; inset: auto; width: 100%; transform: none; }
   .case-study-principles div { min-height: 0; }
   .case-study-callout { padding: 22px; }
   .case-study-callout strong { font-size: 18px; }

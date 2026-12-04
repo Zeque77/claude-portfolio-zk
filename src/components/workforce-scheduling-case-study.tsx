@@ -42,6 +42,51 @@ const explorationImages = [
   },
 ] as const;
 
+const legacyImages = [
+  {
+    src: "/images/workforce-scheduling/legacy-day-detail.png",
+    alt: "Legacy day view with a summary calendar and individual worker schedules.",
+    title: "Day view · worker schedules",
+    width: 1170,
+    height: 768,
+  },
+  {
+    src: "/images/workforce-scheduling/legacy-day-overview.png",
+    alt: "Legacy day view showing a roster beside several worker calendars.",
+    title: "Day view · roster and calendars",
+    width: 1414,
+    height: 768,
+  },
+  {
+    src: "/images/workforce-scheduling/legacy-week-view.png",
+    alt: "Legacy week view comparing schedules across workers.",
+    title: "Week view · calendar comparison",
+    width: 1411,
+    height: 768,
+  },
+  {
+    src: "/images/workforce-scheduling/legacy-month-worker-detail.png",
+    alt: "Legacy month view with individual worker calendars.",
+    title: "Month view · worker calendars",
+    width: 1166,
+    height: 768,
+  },
+  {
+    src: "/images/workforce-scheduling/legacy-month-worker-overview.png",
+    alt: "Legacy month view with two worker calendars side by side.",
+    title: "Month view · side-by-side schedules",
+    width: 1409,
+    height: 768,
+  },
+  {
+    src: "/images/workforce-scheduling/legacy-month-summary.png",
+    alt: "Legacy month view pairing a summary calendar with a worker calendar.",
+    title: "Month view · summary and worker",
+    width: 1414,
+    height: 768,
+  },
+] as const;
+
 const designImages = [
   {
     src: "/images/workforce-scheduling/map-workers.png",
@@ -176,6 +221,25 @@ export function WorkforceSchedulingCaseStudy() {
                 <div className="case-study-callout">
                   <span>The question</span>
                   <strong>Could schedulers manage workforce capacity and visit distribution without relying on multiple side-by-side calendars?</strong>
+                </div>
+                <div className="case-study-gallery-heading">
+                  <span>The legacy experience</span>
+                  <p>Examples of the day, week, and month calendar views that shaped the challenge.</p>
+                </div>
+                <div className="case-study-legacy-collage" aria-label="Collage of six legacy scheduling screens">
+                  {legacyImages.map((image, index) => (
+                    <figure className={`exploration-card legacy-screen-card legacy-screen-card-${index + 1}`} key={image.src}>
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        width={image.width}
+                        height={image.height}
+                        unoptimized
+                        sizes="(max-width: 700px) 100vw, 55vw"
+                      />
+                      <figcaption>{image.title}</figcaption>
+                    </figure>
+                  ))}
                 </div>
               </div>
             </section>
@@ -349,6 +413,18 @@ export function WorkforceSchedulingCaseStudy() {
                 <p className="case-study-disclaimer">
                   The broader lesson: modernizing a legacy product is not always about reproducing what exists. Understanding why people rely on a feature can reveal a better way to help them accomplish the work.
                 </p>
+                <a
+                  className="case-study-prototype-link"
+                  href="https://www.figma.com/make/51g5sOdcVo6HH0hNC9zlVg/Web-sched---Dec2026?fullscreen=1&t=LthXqwDZ9v7ev8UR-1&code-node-id=0-9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>
+                    <strong>Explore the interactive prototype</strong>
+                    <small>Step into the proposed map-and-list scheduling experience.</small>
+                  </span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
               </div>
             </section>
           </article>
