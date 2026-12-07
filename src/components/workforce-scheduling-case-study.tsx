@@ -284,6 +284,24 @@ export function WorkforceSchedulingCaseStudy() {
                 <p>
                   The explorations helped evaluate distinct interaction models instead of treating the original requirement as a fixed design constraint.
                 </p>
+                <div className="case-study-gallery-heading">
+                  <span>Design explorations</span>
+                  <p>A collage of scheduling views considered across calendar, map, and combined workflows.</p>
+                </div>
+                <div className="case-study-exploration-collage" aria-label="Overlapping collage of seven scheduling design explorations">
+                  {explorationImages.map((image, index) => (
+                    <figure className={`exploration-card exploration-card-${index + 1}`} key={image.src}>
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        width={1080}
+                        height={768}
+                        sizes="(max-width: 700px) 100vw, 55vw"
+                      />
+                      <figcaption>{image.title}</figcaption>
+                    </figure>
+                  ))}
+                </div>
               </div>
             </section>
 
@@ -312,24 +330,6 @@ export function WorkforceSchedulingCaseStudy() {
                   <div><span>List · Assignment management</span><p>Review visits in worker-organized columns, select several visits, and move assignments through a focused workflow.</p></div>
                   <div><span>Shared context</span><p>Keep the selected date, workers, filters, and capacity information when switching between views.</p></div>
                   <div><span>Flexible perspective</span><p>Let schedulers choose the view that fits their task without rebuilding their selections or starting over.</p></div>
-                </div>
-                <div className="case-study-gallery-heading">
-                  <span>Design explorations</span>
-                  <p>A collage of scheduling views considered across calendar, map, and combined workflows.</p>
-                </div>
-                <div className="case-study-exploration-collage" aria-label="Overlapping collage of seven scheduling design explorations">
-                  {explorationImages.map((image, index) => (
-                    <figure className={`exploration-card exploration-card-${index + 1}`} key={image.src}>
-                      <Image
-                        src={image.src}
-                        alt={image.alt}
-                        width={1080}
-                        height={768}
-                        sizes="(max-width: 700px) 100vw, 55vw"
-                      />
-                      <figcaption>{image.title}</figcaption>
-                    </figure>
-                  ))}
                 </div>
                 <div className="case-study-gallery-heading">
                   <span>Proposed final designs</span>
